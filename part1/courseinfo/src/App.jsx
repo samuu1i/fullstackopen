@@ -1,66 +1,43 @@
-const Header = (props) => {
-  console.log(props)
-  return (
-      <h1>{props.course.name}</h1>
-  )
-}
 
-const Part = (props) => {
-  console.log(props)
-  return (
-    <>
-      <p>{props.part.name} {props.part.exercises}</p>
-    </>
+import { useState } from 'react'
 
-  )
-}
 
-const Content = (props) => {
-  console.log(props)
-  return (
-    <>
-      <Part part={props.course.parts[0]}/>
-      <Part part={props.course.parts[1]}/>
-      <Part part={props.course.parts[2]}/>
-    </>
-
-  )
-
-}
-const Total = (props) => {
-  return (
-    <>
-      <p>TOTAL = {props.course.parts[0].exercises + props.course.parts[1].exercises 
-      + props.course.parts[2].exercises}</p>
-    </>
-  )
-}
+const Button = (props) =>(
+  <button onClick={props.handleClick}>  
+  {props.text}
+  </button>
+)
 
 const App = () => {
-  const course = {
-    name: 'Half Stack application development',
-    parts: [
-      {
-        name: 'Fundamentals of React',
-        exercises: 10
-      },
-      {
-        name: 'Using props to pass data',
-        exercises: 7
-      },
-      {
-        name: 'State of a component',
-        exercises: 14
-      }
-    ]
+  // guarda los clics de cada botón en su propio estado
+  const [good, setGood] = useState(0)
+  const [neutral, setNeutral] = useState(0)
+  const [bad, setBad] = useState(0)
+
+  const handleGoodClick = () =>{
+    setGood(good + 1);
+  }
+
+  const handleNeutralClick = () =>{
+    setNeutral(neutral + 1);
+  }
+
+  const handleBadClick = () =>{
+    setBad(bad + 1);
   }
 
   return (
     <div>
-      <Header course={course}/>
-      <Content course = {course}/>
-     <Total course = {course}/>
+      <h1>give feedback</h1>
+      <Button handleClick = {handleGoodClick} text = 'good'/>
+      <Button handleClick = {handleNeutralClick} text = 'neutral'/>
+      <Button handleClick = {handleBadClick} text = 'bad'/>
+      <h1>statistics</h1>
+      <p>good {good}</p>
+      <p>neutral {neutral}</p>
+      <p>bad {bad}</p>
     </div>
   )
 }
+
 export default App
