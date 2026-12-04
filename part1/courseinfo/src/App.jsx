@@ -10,9 +10,10 @@ const Button = (props) =>(
 const StatisticLine = (props) => {
 
   return(
-    <div>
-      <p>{props.text} {props.value}</p>
-    </div>
+    <tr>
+      <td>{props.text}</td>
+      <td>{props.value}</td>
+    </tr>
   )
 }
 const Statistics = (props) => {
@@ -26,14 +27,16 @@ const Statistics = (props) => {
     )
   }
   return (
-    <div>
-      <StatisticLine value = {props.good} text = 'good'/>
-      <StatisticLine value = {props.neutral} text = 'neutral'/>
-      <StatisticLine value = {props.bad} text = 'bad'/>
-      <StatisticLine value = {all} text = 'all'/>
-      <StatisticLine value = {average} text = 'average'/>
-      <StatisticLine value = {`${positive}%`} text = 'positive'/>
-    </div>
+    <table>
+      <tbody>
+        <StatisticLine value = {props.good} text = 'good'/>
+        <StatisticLine value = {props.neutral} text = 'neutral'/>
+        <StatisticLine value = {props.bad} text = 'bad'/>
+        <StatisticLine value = {all} text = 'all'/>
+        <StatisticLine value = {average} text = 'average'/>
+        <StatisticLine value = {`${positive}%`} text = 'positive'/>
+      </tbody>
+    </table>
   )
 }
 
