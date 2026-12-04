@@ -19,8 +19,12 @@ const App = () => {
     'Programming without an extremely heavy use of console.log is same as if a doctor would refuse to use x-rays or blood tests when diagnosing patients.',
     'The only way to go fast, is to go well.'
   ]
+  
   const [selected, setSelected] = useState(0)
   const [vote, setVote] = useState(Array(anecdotes.length).fill(0))
+  const max = Math.max(...vote)
+  const mostVoted = vote.indexOf(max)
+ 
 
   const handleAnecdotes = () =>{
     const randomNumber = Math.floor(Math.random()*anecdotes.length)
@@ -31,15 +35,22 @@ const App = () => {
   const handleVotes = () =>{
     const copy = [...vote]
     copy[selected] += 1
+
     setVote(copy)
     
   }
+
+
   return (
     <div>
+      <h1>Anecdote of the day</h1>
       <p>{anecdotes[selected]}</p>   
+      <p>has {vote[selected]} votes</p>
       <Button handleClicks = {handleVotes} text = 'vote'/>  
-      {vote[selected]}
       <Button handleClicks = {handleAnecdotes} text = 'next anecdote'/>
+      <h1>Anecdote with most votes</h1>
+      <p>{anecdotes[mostVoted]}</p>
+      <p>has {max} votes</p>
     </div>
   )
 }
