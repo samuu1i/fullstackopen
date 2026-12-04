@@ -7,25 +7,32 @@ const Button = (props) =>(
   {props.text}
   </button>
 )
+const StatisticLine = (props) => {
 
+  return(
+    <div>
+      <p>{props.text} {props.value}</p>
+    </div>
+  )
+}
 const Statistics = (props) => {
    const all = props.bad + props.neutral + props.good
-  const average = (props.neutral - props.bad)/all
+  const average = (props.good - props.bad)/all
   const positive = props.good/all * 100
 
-  if(all == 0){
+  if(all === 0){
     return(
       <div>no feedback given</div>
     )
   }
   return (
     <div>
-      <p>good {props.good}</p>
-      <p>neutral {props.neutral}</p>
-      <p>bad {props.bad}</p>
-      <p>all {all}</p>
-      <p>average {average}</p>
-      <p>positive {positive}%</p>
+      <StatisticLine value = {props.good} text = 'good'/>
+      <StatisticLine value = {props.neutral} text = 'neutral'/>
+      <StatisticLine value = {props.bad} text = 'bad'/>
+      <StatisticLine value = {all} text = 'all'/>
+      <StatisticLine value = {average} text = 'average'/>
+      <StatisticLine value = {`${positive}%`} text = 'positive'/>
     </div>
   )
 }
@@ -36,9 +43,6 @@ const App = () => {
   const [neutral, setNeutral] = useState(0)
   const [bad, setBad] = useState(0)
 
-  const total = bad + neutral + good
-  const average = (good - bad)/total
-  const positive = good/total * 100
   const handleGoodClick = () =>{
     setGood(good + 1);
   }
