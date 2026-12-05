@@ -1,73 +1,68 @@
+  const Header = (props) => {
+    return <h1>{props.course.name}</h1>
+  }
 
-import { useState } from 'react'
-
-
-const Button = (props) =>(
-  <button onClick={props.handleClick}>  
-  {props.text}
-  </button>
-)
-const StatisticLine = (props) => {
-
-  return(
-    <tr>
-      <td>{props.text}</td>
-      <td>{props.value}</td>
-    </tr>
-  )
-}
-const Statistics = (props) => {
-   const all = props.bad + props.neutral + props.good
-  const average = (props.good - props.bad)/all
-  const positive = props.good/all * 100
-
-  if(all === 0){
-    return(
-      <div>no feedback given</div>
+  const Part = (props) => {
+    return (
+      <p>
+        {props.part.name} {props.part.exercises}
+      </p>
     )
   }
-  return (
-    <table>
-      <tbody>
-        <StatisticLine value = {props.good} text = 'good'/>
-        <StatisticLine value = {props.neutral} text = 'neutral'/>
-        <StatisticLine value = {props.bad} text = 'bad'/>
-        <StatisticLine value = {all} text = 'all'/>
-        <StatisticLine value = {average} text = 'average'/>
-        <StatisticLine value = {`${positive}%`} text = 'positive'/>
-      </tbody>
-    </table>
-  )
-}
 
-const App = () => {
-  // guarda los clics de cada botón en su propio estado
-  const [good, setGood] = useState(0)
-  const [neutral, setNeutral] = useState(0)
-  const [bad, setBad] = useState(0)
-
-  const handleGoodClick = () =>{
-    setGood(good + 1);
+  const Content = ({parts}) => {
+    return (
+      <div>
+        {parts.map(part =>
+          <Part key = {part.id} part = {part}/>
+        )}
+      </div>
+    )
   }
 
-  const handleNeutralClick = () =>{
-    setNeutral(neutral + 1);
+  const Total = (props) => {
+    return (
+      <p>
+        Number of exercises{' '}
+
+        {props.parts[0].exercises + props.parts[1].exercises + props.parts[2].exercises}
+      </p>
+    )
   }
 
-  const handleBadClick = () =>{
-    setBad(bad + 1);
+  const Course = (props) => {
+
+    return(
+      <div>
+        <Header course = {props.course} />
+        <Content parts = {props.course.parts} />
+      </div>
+    )
+  }
+  const App = () => {
+    const course = {
+      id: 1,
+      name: 'Half Stack application development',
+      parts: [
+        {
+          name: 'Fundamentals of React',
+          exercises: 10,
+          id: 1
+        },
+        {
+          name: 'Using props to pass data',
+          exercises: 7,
+          id: 2
+        },
+        {
+          name: 'State of a component',
+          exercises: 14,
+          id: 3
+        }
+      ]
+    }
+
+    return <Course course={course} />
   }
 
-  return (
-    <div>
-      <h1>give feedback</h1>
-      <Button handleClick = {handleGoodClick} text = 'good'/>
-      <Button handleClick = {handleNeutralClick} text = 'neutral'/>
-      <Button handleClick = {handleBadClick} text = 'bad'/>
-      <h1>statistics</h1>
-      <Statistics good = {good} neutral = {neutral} bad = {bad}/>
-    </div>
-  )
-}
-
-export default App
+  export default App
