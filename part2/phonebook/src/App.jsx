@@ -7,11 +7,22 @@ const App = () => {
   const [newName, setNewName] = useState('')
 
   const addPerson = (event) => {
-    console.log('button clicked', event.target);
     event.preventDefault()  
+
+    console.log('button clicked', event.target);
+
+    const personExist = persons.some(person => 
+      person.name.toLowerCase() === newName.trim().toLowerCase()
+    )
+
+    if(personExist){
+      alert(`${newName} is already added to phonebook`)
+      return
+    }
     const nameObject = {
       name : newName
     }  
+
 
     setPersons(persons.concat(nameObject))
     setNewName('')
@@ -34,7 +45,7 @@ const App = () => {
       <h2>Numbers</h2>
       <div>
         {persons.map(person => 
-          <li key = {person.name}>{person.name}</li>
+          <div key = {person.name}>{person.name}</div>
         )}
       </div>
     </div>
