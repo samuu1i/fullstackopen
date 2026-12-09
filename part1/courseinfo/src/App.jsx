@@ -28,7 +28,7 @@ const Total = (props) => {
     </p>
   )
 }
-
+zz
 const App = () => {
   const course = {
     name: 'Half Stack application development',
