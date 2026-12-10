@@ -34,6 +34,11 @@
       "name": "juan ",
       "number": "11",
       "id": "2EU0LaqHXhM"
+    },
+    {
+      "name": "ff",
+      "number": "12",
+      "id": "fX7ckhbmqHE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

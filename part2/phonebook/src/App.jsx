@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import axios from 'axios'
+import personService from './services/persons'
+
 
 const Filter = ({value, onChange}) =>(
   <div>
@@ -39,11 +40,11 @@ const App = () => {
 
   useEffect (() => {
     console.log('effect')
-    axios
-      .get('http://localhost:3001/persons')
-      .then(response =>{
+    personService
+      .getAll()
+      .then(returnedPerson =>{
         console.log('promise fulfilled')
-        setPersons(response.data)
+        setPersons(returnedPerson)
       })  
     
   },[])
@@ -63,14 +64,14 @@ const App = () => {
       return
     }
     const nameObject = {
-      name : newName,
+      name : newName.trim(),
       number : newNumber
     }  
     
-    axios
-    .post('http://localhost:3001/persons', nameObject)
-    .then(response => {
-      setPersons(persons.concat(response.data))
+    personService
+    .create(nameObject)
+    .then(returnedPerson => {
+      setPersons(persons.concat(returnedPerson))
       setNewName('')
       setNewNumber('')
     })
