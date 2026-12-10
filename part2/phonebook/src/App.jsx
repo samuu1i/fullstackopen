@@ -25,7 +25,7 @@ const Persons = ({persons}) =>{
   return(
     <div>
       {persons.map(person => 
-        <div key = {person.name}>{person.name} {person.number}</div>
+        <div key = {person.id}>{person.name} {person.number}</div>
       )}
     </div>
   )
@@ -67,10 +67,14 @@ const App = () => {
       number : newNumber
     }  
     
-
-    setPersons(persons.concat(nameObject))
-    setNewName('')
-    setNewNumber('')
+    axios
+    .post('http://localhost:3001/persons', nameObject)
+    .then(response => {
+      setPersons(persons.concat(response.data))
+      setNewName('')
+      setNewNumber('')
+    })
+    
   }
 
 
