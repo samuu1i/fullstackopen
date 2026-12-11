@@ -1,45 +1,18 @@
+import './index.css'
+
 import { useState, useEffect } from 'react'
 import personService from './services/persons'
+import Filter from './components/Filter'
+import Persons from './components/Persons'
+import PersonForm from './components/PersonForm'
+import Notification from './components/Notification'
 
-
-const Filter = ({value, onChange}) =>(
-  <div>
-    filter shown with <input value = {value} onChange = {onChange} />
-  </div>
-)
-
-const PersonForm = ({onSubmit, newName, handleNameChange,newNumber, handleNumberChange }) =>{
-  return(
-        <form onSubmit={onSubmit}>
-        <div>
-          name: <input value = {newName} onChange = {handleNameChange} />
-        </div>
-        <div>
-          number: <input value = {newNumber} onChange = {handleNumberChange} />
-        </div>
-        <button type="submit">add</button>
-      </form>
-  )
-}
-
-const Persons = ({persons, deletePerson}) =>{
-  return(
-    <div>
-      {persons.map(person => 
-        <div 
-          key = {person.id}>{person.name} {person.number}
-          <button onClick = { () => deletePerson(person.id)}> delete </button>
-        </div>
-      )}
-    </div>
-  )
-}
 const App = () => {
   const [persons, setPersons] = useState([])
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [showName, setShowName] = useState('')
-
+  const [notification, setNotification] = useState(null)
 
   useEffect (() => {
     console.log('effect')
@@ -52,6 +25,12 @@ const App = () => {
     
   },[])
 
+  const showNotification = (message, type = 'success') =>{    
+    setNotification({message, type})
+    setTimeout(() =>{
+      setNotification(null)
+    }, 5000)
+  }
   const personsToShow = persons.filter(person =>
    person.name.toLowerCase().includes(showName.toLowerCase())
   )
@@ -76,6 +55,7 @@ const App = () => {
           setPersons(persons.map(person => person.id !== personToUpdate.id ? person : returnedPerson))
           setNewName('')
           setNewNumber('')
+          showNotification(`Changed ${personToUpdate.name}'s number from ${personToUpdate.number} to ${newNumber}`)
         })
       }
       return
@@ -86,7 +66,9 @@ const App = () => {
     .then(returnedPerson => {
       setPersons(persons.concat(returnedPerson))
       setNewName('')
-      setNewNumber('')
+      setNewNumber('')  
+      showNotification(`added ${nameObject.name}`)
+
     })
     
   }
@@ -122,6 +104,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification notification = {notification} />
       <Filter value = {showName} onChange={handleNameFilter} />
       <h2>add a new</h2>
       <PersonForm 
