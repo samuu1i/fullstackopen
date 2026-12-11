@@ -58,18 +58,28 @@ const App = () => {
   const addPerson = (event) => {
     event.preventDefault()  
 
-    const personExist = persons.some(person => 
-      person.name.toLowerCase() === newName.trim().toLowerCase()
+    const personToUpdate = persons.find(person =>
+     person.name.toLowerCase() === newName.trim().toLowerCase()
     )
-
-    if(personExist){
-      alert(`${newName} is already added to phonebook`)
-      return
-    }
     const nameObject = {
       name : newName.trim(),
       number : newNumber
     }  
+
+    if(personToUpdate){
+      
+      if(window.confirm(`${newName} is already added to phonebook, replace the old number with a new one?`)){
+    
+        personService
+        .update(personToUpdate.id, nameObject)
+        .then(returnedPerson => {
+          setPersons(persons.map(person => person.id !== personToUpdate.id ? person : returnedPerson))
+          setNewName('')
+          setNewNumber('')
+        })
+      }
+      return
+    }
 
     personService
     .create(nameObject)
