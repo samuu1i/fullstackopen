@@ -22,11 +22,14 @@ const PersonForm = ({onSubmit, newName, handleNameChange,newNumber, handleNumber
   )
 }
 
-const Persons = ({persons}) =>{
+const Persons = ({persons, deletePerson}) =>{
   return(
     <div>
       {persons.map(person => 
-        <div key = {person.id}>{person.name} {person.number}</div>
+        <div 
+          key = {person.id}>{person.name} {person.number}
+          <button onClick = { () => deletePerson(person.id)}> delete </button>
+        </div>
       )}
     </div>
   )
@@ -67,7 +70,7 @@ const App = () => {
       name : newName.trim(),
       number : newNumber
     }  
-    
+
     personService
     .create(nameObject)
     .then(returnedPerson => {
@@ -77,6 +80,21 @@ const App = () => {
     })
     
   }
+
+  const deletePerson = (id)=> {
+    const personDelete = persons.find(person => person.id === id)
+
+    if (window.confirm(`Delete ${personDelete.name} ?`)) {
+      personService
+      .remove(id)
+      .then(() => {
+         setPersons(persons.filter(person => person.id !== id))
+      })
+      
+    }
+  }
+    
+    
 
 
   const handleNameChange = (event) =>{
@@ -104,7 +122,7 @@ const App = () => {
         handleNumberChange={handleNumberChange} 
       />
       <h2>Numbers</h2>
-      <Persons persons = {personsToShow} />
+      <Persons persons = {personsToShow} deletePerson= {deletePerson}/>
     </div>
   )
 }
